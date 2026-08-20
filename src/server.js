@@ -97,6 +97,19 @@ app.post('/webhook/wiapy', async (req, res) => {
         }
       });
       
+      // Lógica de Cores e Título baseada no Status
+      const status = (payload?.status || 'Aprovado').toLowerCase();
+      let embedColor = 5814783; // Verde padrão
+      let embedTitle = '💰 Venda Aprovada!';
+
+      if (status.includes('pendent') || status.includes('pix_gerado') || status.includes('boleto')) {
+        embedColor = 16753920; // Laranja
+        embedTitle = '⏳ Venda Pendente (Boleto/Pix)';
+      } else if (status.includes('recusad') || status.includes('cancelad') || status.includes('estornad') || status.includes('chargeback')) {
+        embedColor = 16711680; // Vermelho
+        embedTitle = '❌ Venda Cancelada ou Estornada';
+      }
+
       // Envia notificação pro Webhook do Discord!
       const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
       if (webhookUrl) {
@@ -107,13 +120,13 @@ app.post('/webhook/wiapy', async (req, res) => {
             content: null,
             embeds: [
               {
-                title: '💰 Nova Venda Wiapy!',
-                color: 5814783, // Verde
+                title: embedTitle,
+                color: embedColor,
                 fields: [
                   { name: 'Valor', value: `R$ ${payload?.value || '0.00'}`, inline: true },
                   { name: 'Status', value: payload?.status || 'Aprovado', inline: true },
-                  { name: 'UTM Source', value: link.utmSource || 'N/A', inline: false },
-                  { name: 'UTM Campaign', value: link.utmCampaign || 'N/A', inline: false }
+                  { name: 'UTM Source', value: link.utmSource || 'N/A', inline: true },
+                  { name: 'UTM Campaign', value: link.utmCampaign || 'N/A', inline: true }
                 ]
               }
             ]
