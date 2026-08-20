@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTM Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-elements">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="container glass">
+    <header>
+      <h1>UTMify Clone 🚀</h1>
+      <p>Gerenciamento de Links Inteligente</p>
+    </header>
+
+    <div class="dashboard">
+      <div class="card glass-card">
+        <h3>Links</h3>
+        <p id="metric-links">0</p>
+      </div>
+      <div class="card glass-card">
+        <h3>Cliques</h3>
+        <p id="metric-clicks">0</p>
+      </div>
+      <div class="card glass-card">
+        <h3>Eventos/Vendas</h3>
+        <p id="metric-events">0</p>
+      </div>
+    </div>
+
+    <div class="form-section glass-card">
+      <h2>Gerar Novo Link</h2>
+      <form id="link-form">
+        <div class="input-group">
+          <label>URL Destino *</label>
+          <input type="url" id="originalUrl" placeholder="https://seudominio.com" required>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>UTM Source</label>
+            <input type="text" id="utmSource" placeholder="ex: facebook">
+          </div>
+          <div class="input-group">
+            <label>UTM Medium</label>
+            <input type="text" id="utmMedium" placeholder="ex: cpc">
+          </div>
+          <div class="input-group">
+            <label>UTM Campaign</label>
+            <input type="text" id="utmCampaign" placeholder="ex: venda_direta">
+          </div>
+        </div>
+        <button type="submit" class="btn-glow">Gerar Link Tracking</button>
+      </form>
+      <div id="result-box" class="result hidden">
+        <p>Seu link foi gerado!</p>
+        <div class="copy-box">
+          <input type="text" id="trackingUrl" readonly>
+          <button id="copy-btn">Copiar Padrão</button>
+        </div>
+        
+        <p style="margin-top: 20px; font-size: 0.85rem; color: var(--accent);">🔗 Link pronto para Anúncios (Facebook Ads):</p>
+        <div class="copy-box">
+          <input type="text" id="fbTrackingUrl" readonly>
+          <button id="copy-fb-btn">Copiar p/ Ads</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
